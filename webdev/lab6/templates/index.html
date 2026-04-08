@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор Електричних Навантажень</title>
+    <link rel="stylesheet" href="/styles/style.css">
+    <style>
+        label { width: 450px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ПРАКТИЧНА РОБОТА №6</h1>
+        <h2>Метод впорядкованих діаграм</h2>
+        
+        <form method="POST">
+            <h3>Змінні параметри за варіантом (Табл. 6.8):</h3>
+            <div class="form-group">
+                <label>Номінальна потужність (Шліфувальний верстат) Рн, кВт:</label>
+                <input type="number" step="0.1" name="pn_grinder" value="20" required>
+            </div>
+            <div class="form-group">
+                <label>Коефіцієнт використання (Полірувальний верстат) Кв:</label>
+                <input type="number" step="0.01" name="kv_polisher" value="0.20" required>
+            </div>
+            <div class="form-group">
+                <label>Коефіцієнт реактивної потужн. (Циркулярна пила) tgφ:</label>
+                <input type="number" step="0.01" name="tg_saw" value="1.52" required>
+            </div>
+            
+            <button type="submit">Розрахувати навантаження</button>
+        </form>
+
+        {{if .Result}}
+        <div class="result-box">
+            <h3>Результати розрахунку:</h3>
+            
+            <h4>1. Навантаження однієї розподільної шини (ШР1):</h4>
+            <p>Груповий коефіцієнт використання (Кв): <b>{{printf "%.4f" .Result.Shr_Kv}}</b></p>
+            <p>Ефективна кількість ЕП (n_e): <b>{{printf "%.0f" .Result.Shr_Ne}}</b></p>
+            <p>Розрахунковий коефіцієнт активної потужності (Кр): <b>{{printf "%.2f" .Result.Shr_Kp}}</b></p>
+            <p>Активне навантаження (Рр): <b>{{printf "%.2f" .Result.Shr_Pp}} кВт</b></p>
+            <p>Реактивне навантаження (Qр): <b>{{printf "%.3f" .Result.Shr_Qp}} квар</b></p>
+            <p>Повна потужність (Sр): <b>{{printf "%.4f" .Result.Shr_Sp}} кВ·А</b></p>
+            <p>Розрахунковий груповий струм (Ір): <b>{{printf "%.2f" .Result.Shr_Ip}} А</b></p>
+
+            <hr>
+
+            <h4>2. Навантаження цеху в цілому (шини 0,38 кВ ТП):</h4>
+            <p>Коефіцієнт використання цеху (Кв): <b>{{printf "%.2f" .Result.Total_Kv}}</b></p>
+            <p>Ефективна кількість ЕП цеху (n_e): <b>{{printf "%.0f" .Result.Total_Ne}}</b></p>
+            <p>Розрахунковий коефіцієнт активної потужності цеху (Кр): <b>{{printf "%.1f" .Result.Total_Kp}}</b></p>
+            <p>Активне навантаження на шинах ТП (Рр): <b>{{printf "%.1f" .Result.Total_Pp}} кВт</b></p>
+            <p>Реактивне навантаження на шинах ТП (Qр): <b>{{printf "%.1f" .Result.Total_Qp}} квар</b></p>
+            <p>Повна потужність на шинах ТП (Sр): <b>{{printf "%.0f" .Result.Total_Sp}} кВ·А</b></p>
+            <p>Розрахунковий груповий струм на шинах ТП (Ір): <b>{{printf "%.2f" .Result.Total_Ip}} А</b></p>
+        </div>
+        {{end}}
+    </div>
+</body>
+</html>

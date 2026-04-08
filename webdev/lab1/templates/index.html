@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Паливний Калькулятор</title>
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>ПРАКТИЧНА РОБОТА №1</h1>
+        
+        <h2>Завдання 1</h2>
+        <form method="POST">
+            <input type="hidden" name="task" value="1">
+            <div class="form-group"><label>HP (%):</label> <input type="number" step="0.01" name="H" value="1.9" required><br></div>
+            <div class="form-group"><label>CP (%):</label> <input type="number" step="0.01" name="C" value="21.1" required><br></div>
+            <div class="form-group"><label>SP (%):</label> <input type="number" step="0.01" name="S" value="2.6" required><br></div>
+            <div class="form-group"><label>NP (%):</label> <input type="number" step="0.01" name="N" value="0.2" required><br></div>
+            <div class="form-group"><label>OP (%):</label> <input type="number" step="0.01" name="O" value="7.1" required><br></div>
+            <div class="form-group"><label>WP (%):</label> <input type="number" step="0.01" name="W" value="53.0" required><br></div>
+            <div class="form-group"><label>AP (%):</label> <input type="number" step="0.01" name="A" value="14.1" required><br></div>
+            <button type="submit">Розрахувати Завдання 1</button>
+        </form>
+
+        {{if .Task1Result}}
+        <div class="result-box">
+            <h3>Результати Завдання 1:</h3>
+            <p>Коефіцієнт переходу від робочої до сухої маси: <b>{{printf "%.2f" .Task1Result.K_RS}}</b></p>
+            <p>Коефіцієнт переходу від робочої до горючої маси: <b>{{printf "%.2f" .Task1Result.K_RG}}</b></p>
+            <p>Склад сухої маси: HC={{printf "%.2f" .Task1Result.HC}}%, CC={{printf "%.2f" .Task1Result.CC}}%, SC={{printf "%.2f" .Task1Result.SC}}%, NC={{printf "%.2f" .Task1Result.NC}}%, OC={{printf "%.2f" .Task1Result.OC}}%, AC={{printf "%.2f" .Task1Result.AC}}%</p>
+            <p>Склад горючої маси: HГ={{printf "%.2f" .Task1Result.HG}}%, CГ={{printf "%.2f" .Task1Result.CG}}%, SГ={{printf "%.2f" .Task1Result.SG}}%, NГ={{printf "%.2f" .Task1Result.NG}}%, OГ={{printf "%.2f" .Task1Result.OG}}%</p>
+            <p>Нижча теплота згоряння (робоча маса): <b>{{printf "%.4f" .Task1Result.Q_HP}} МДж/кг</b></p>
+            <p>Нижча теплота згоряння (суха маса): <b>{{printf "%.2f" .Task1Result.Q_HS}} МДж/кг</b></p>
+            <p>Нижча теплота згоряння (горюча маса): <b>{{printf "%.2f" .Task1Result.Q_HG}} МДж/кг</b></p>
+        </div>
+        {{end}}
+
+        <hr>
+
+        <h2>Завдання 2</h2>
+        <form method="POST">
+            <input type="hidden" name="task" value="2">
+            <div class="form-group"><label>CГ (%):</label> <input type="number" step="0.01" name="C_g" value="85.50" required><br></div>
+            <div class="form-group"><label>HГ (%):</label> <input type="number" step="0.01" name="H_g" value="11.20" required><br></div>
+            <div class="form-group"><label>OГ (%):</label> <input type="number" step="0.01" name="O_g" value="0.80" required><br></div>
+            <div class="form-group"><label>SГ (%):</label> <input type="number" step="0.01" name="S_g" value="2.50" required><br></div>
+            <div class="form-group"><label>VГ (мг/кг):</label> <input type="number" step="0.01" name="V_g" value="333.3" required><br></div>
+            <div class="form-group"><label>WP (%):</label> <input type="number" step="0.01" name="W_r" value="2.0" required><br></div>
+            <div class="form-group"><label>AC (%):</label> <input type="number" step="0.01" name="A_d" value="0.15" required><br></div>
+            <div class="form-group"><label>Q_idaf (МДж/кг):</label> <input type="number" step="0.01" name="Q_daf" value="40.40" required><br></div>
+            <button type="submit">Розрахувати Завдання 2</button>
+        </form>
+
+        {{if .Task2Result}}
+        <div class="result-box">
+            <h3>Результати Завдання 2:</h3>
+            <p>Склад робочої маси: HP={{printf "%.2f" .Task2Result.HP}}%, CP={{printf "%.2f" .Task2Result.CP}}%, SP={{printf "%.2f" .Task2Result.SP}}%, OP={{printf "%.2f" .Task2Result.OP}}%, AP={{printf "%.3f" .Task2Result.AP}}%, VP={{printf "%.2f" .Task2Result.VP}} мг/кг</p>
+            <p>Нижча теплота згоряння мазуту на робочу масу: <b>{{printf "%.2f" .Task2Result.Q_P}} МДж/кг</b></p>
+        </div>
+        {{end}}
+    </div>
+</body>
+</html>

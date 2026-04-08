@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор Струмів КЗ</title>
+    <link rel="stylesheet" href="/styles/style.css">
+    <style>
+        label { width: 380px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ПРАКТИЧНА РОБОТА №4</h1>
+        <h2>Розрахунок струмів КЗ та вибір кабелів</h2>
+        
+        <form method="POST">
+            <input type="hidden" name="task" value="1">
+            <h3>1. Вибір кабелів (Приклад 7.1)</h3>
+            <div class="form-group">
+                <label>Струм КЗ, Ik (А):</label>
+                <input type="number" step="1" name="t1_Ik" value="2500" required>
+            </div>
+            <div class="form-group">
+                <label>Фіктивний час вимикання, tф (с):</label>
+                <input type="number" step="0.1" name="t1_tf" value="2.5" required>
+            </div>
+            <div class="form-group">
+                <label>Розрахункове навантаження, Sm (кВ·А):</label>
+                <input type="number" step="1" name="t1_Sm" value="1300" required>
+            </div>
+            <div class="form-group">
+                <label>Номінальна напруга, Unom (кВ):</label>
+                <input type="number" step="1" name="t1_Unom" value="10" required>
+            </div>
+            <div class="form-group">
+                <label>Економічна густина струму, jek (А/мм²):</label>
+                <input type="number" step="0.1" name="t1_Jek" value="1.4" required>
+            </div>
+            <div class="form-group">
+                <label>Термічний коефіцієнт, Ct:</label>
+                <input type="number" step="1" name="t1_Ct" value="92" required>
+            </div>
+            <button type="submit">Розрахувати Завдання 1</button>
+        </form>
+
+        {{if .Task1}}
+        <div class="result-box">
+            <h4>Результати вибору кабелів:</h4>
+            <p>Струм нормального режиму: <b>{{printf "%.1f" .Task1.Im}} А</b></p>
+            <p>Струм післяаварійного режиму: <b>{{printf "%.1f" .Task1.ImPa}} А</b></p>
+            <p>Економічний переріз: <b>{{printf "%.1f" .Task1.Sek}} мм²</b></p>
+            <p>Переріз за термічною стійкістю: <b>{{printf "%.0f" .Task1.Smin}} мм²</b></p>
+        </div>
+        {{end}}
+
+        <hr>
+
+        <form method="POST">
+            <input type="hidden" name="task" value="2">
+            <h3>2. Струми КЗ на шинах 10 кВ (Приклад 7.2)</h3>
+            <div class="form-group">
+                <label>Середня номінальна напруга, Uc.n (кВ):</label>
+                <input type="number" step="0.1" name="t2_Ucn" value="10.5" required>
+            </div>
+            <div class="form-group">
+                <label>Потужність трифазного КЗ, Sk (МВ·А):</label>
+                <input type="number" step="1" name="t2_Sk" value="200" required>
+            </div>
+            <div class="form-group">
+                <label>Номінальна потужність ТП, Snom.t (МВ·А):</label>
+                <input type="number" step="0.1" name="t2_Snom_t" value="6.3" required>
+            </div>
+            <div class="form-group">
+                <label>Напруга короткого замикання, Uk (%):</label>
+                <input type="number" step="0.1" name="t2_Uk" value="10.5" required>
+            </div>
+            <button type="submit">Розрахувати Завдання 2</button>
+        </form>
+
+        {{if .Task2}}
+        <div class="result-box">
+            <h4>Результати струмів КЗ (ГПП):</h4>
+            <p>Опір системи: <b>{{printf "%.2f" .Task2.Xc}} Ом</b></p>
+            <p>Опір трансформатора: <b>{{printf "%.2f" .Task2.Xt}} Ом</b></p>
+            <p>Сумарний опір: <b>{{printf "%.2f" .Task2.Xsum}} Ом</b></p>
+            <p>Початкове значення струму трифазного КЗ: <b>{{printf "%.1f" .Task2.Ip0}} кА</b></p>
+        </div>
+        {{end}}
+
+        <hr>
+
+        <form method="POST">
+            <input type="hidden" name="task" value="3">
+            <h3>3. Струми КЗ для підстанції ХПНЕМ (Приклад 7.4)</h3>
+            <div class="form-group">
+                <label>Напруга ВН, Uv.n (кВ):</label>
+                <input type="number" step="1" name="t3_Uvn" value="115" required>
+            </div>
+            <div class="form-group">
+                <label>Напруга НН, Un.n (кВ):</label>
+                <input type="number" step="1" name="t3_Unn" value="11" required>
+            </div>
+            <div class="form-group">
+                <label>Номінальна потужність ТП, Snom.t (МВ·А):</label>
+                <input type="number" step="0.1" name="t3_Snom_t" value="6.3" required>
+            </div>
+            <div class="form-group">
+                <label>Напруга КЗ макс, Uk.max (%):</label>
+                <input type="number" step="0.1" name="t3_Uk_max" value="11.1" required>
+            </div>
+            <div class="form-group">
+                <label>R системи (нормальний), Rc.n (Ом):</label>
+                <input type="number" step="0.01" name="t3_Rcn" value="10.65" required>
+            </div>
+            <div class="form-group">
+                <label>X системи (нормальний), Xc.n (Ом):</label>
+                <input type="number" step="0.01" name="t3_Xcn" value="24.02" required>
+            </div>
+            <div class="form-group">
+                <label>R системи (мінімальний), Rc.min (Ом):</label>
+                <input type="number" step="0.01" name="t3_Rcmin" value="34.88" required>
+            </div>
+            <div class="form-group">
+                <label>X системи (мінімальний), Xc.min (Ом):</label>
+                <input type="number" step="0.01" name="t3_Xcmin" value="65.68" required>
+            </div>
+            <div class="form-group">
+                <label>Довжина лінії 130, L (км):</label>
+                <input type="number" step="0.01" name="t3_L" value="12.37" required>
+            </div>
+            <div class="form-group">
+                <label>Питомий опір лінії, R0 (Ом/км):</label>
+                <input type="number" step="0.01" name="t3_R0" value="0.64" required>
+            </div>
+            <div class="form-group">
+                <label>Питомий реактанс лінії, X0 (Ом/км):</label>
+                <input type="number" step="0.001" name="t3_X0" value="0.363" required>
+            </div>
+            <button type="submit">Розрахувати Завдання 3</button>
+        </form>
+
+        {{if .Task3}}
+        <div class="result-box">
+            <h4>Результати струмів КЗ (ХПНЕМ):</h4>
+            <p><b>Шини 10 кВ (Нормальний режим):</b> R = {{printf "%.2f" .Task3.Rsh_n}} Ом, X = {{printf "%.2f" .Task3.Xsh_n}} Ом, Z = {{printf "%.2f" .Task3.Zsh_n}} Ом</p>
+            <p>Струм трифазного КЗ: <b>{{printf "%.0f" .Task3.Ish_n_3}} А</b> | Струм двофазного КЗ: <b>{{printf "%.0f" .Task3.Ish_n_2}} А</b></p>
+            
+            <p><b>Шини 10 кВ (Мінімальний режим):</b> R = {{printf "%.2f" .Task3.Rsh_n_min}} Ом, X = {{printf "%.2f" .Task3.Xsh_n_min}} Ом, Z = {{printf "%.2f" .Task3.Zsh_n_min}} Ом</p>
+            <p>Струм трифазного КЗ: <b>{{printf "%.0f" .Task3.Ish_n_min_3}} А</b> | Струм двофазного КЗ: <b>{{printf "%.0f" .Task3.Ish_n_min_2}} А</b></p>
+
+            <p><b>Відхідна лінія 130:</b> Rл = {{printf "%.2f" .Task3.Rl}} Ом, Xл = {{printf "%.2f" .Task3.Xl}} Ом</p>
+            
+            <p><b>Точка 10 (Нормальний режим):</b> Z = {{printf "%.2f" .Task3.Zsum_n}} Ом</p>
+            <p>Струм трифазного КЗ: <b>{{printf "%.0f" .Task3.Il_n_3}} А</b> | Струм двофазного КЗ: <b>{{printf "%.0f" .Task3.Il_n_2}} А</b></p>
+
+            <p><b>Точка 10 (Мінімальний режим):</b> Z = {{printf "%.2f" .Task3.Zsum_min}} Ом</p>
+            <p>Струм трифазного КЗ: <b>{{printf "%.0f" .Task3.Il_min_3}} А</b> | Струм двофазного КЗ: <b>{{printf "%.0f" .Task3.Il_min_2}} А</b></p>
+        </div>
+        {{end}}
+    </div>
+</body>
+</html>

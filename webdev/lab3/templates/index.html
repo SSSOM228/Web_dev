@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>СЕС Калькулятор</title>
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>ПРАКТИЧНА РОБОТА №3</h1>
+        
+        <form method="POST">
+            <div class="form-group">
+                <label>Середньодобова потужність, Pc (МВт):</label>
+                <input type="number" step="0.1" name="Pc" value="5.0" required>
+            </div>
+            <div class="form-group">
+                <label>Похибка прогнозу до вдосконалення, σ1 (МВт):</label>
+                <input type="number" step="0.01" name="sigma1" value="1.0" required>
+            </div>
+            <div class="form-group">
+                <label>Похибка прогнозу після вдосконалення, σ2 (МВт):</label>
+                <input type="number" step="0.01" name="sigma2" value="0.25" required>
+            </div>
+            <div class="form-group">
+                <label>Вартість електроенергії, B (тис. грн/МВт·год):</label>
+                <input type="number" step="0.1" name="B" value="7.0" required>
+            </div>
+            
+            <button type="submit">Розрахувати прибуток</button>
+        </form>
+
+        {{if .Result}}
+        <div class="result-box">
+            <h3>Результати розрахунку:</h3>
+            
+            <h4>1. До вдосконалення системи прогнозу:</h4>
+            <p>Частка енергії, що генерується без небалансів: <b>{{printf "%.0f" .Result.DeltaW1}}%</b></p>
+            <p>Енергія, що продається нормально (W1): <b>{{printf "%.1f" .Result.W1}} МВт·год</b></p>
+            <p>Прибуток (П1): <b>{{printf "%.1f" .Result.Profit1}} тис. грн</b></p>
+            <p>Енергія, що продається зі штрафом (W2): <b>{{printf "%.1f" .Result.W2}} МВт·год</b></p>
+            <p>Штраф (Ш1): <b>{{printf "%.1f" .Result.Penalty1}} тис. грн</b></p>
+            <p>Чистий фінансовий результат: 
+                {{if lt .Result.NetProfit1 0.0}}
+                    <span class="negative">Збиток {{printf "%.1f" (abs .Result.NetProfit1)}} тис. грн</span>
+                {{else}}
+                    <span class="positive">Прибуток {{printf "%.1f" .Result.NetProfit1}} тис. грн</span>
+                {{end}}
+            </p>
+
+            <hr>
+
+            <h4>2. Після вдосконалення системи прогнозу:</h4>
+            <p>Частка енергії, що генерується без небалансів: <b>{{printf "%.0f" .Result.DeltaW2}}%</b></p>
+            <p>Енергія, що продається нормально (W3): <b>{{printf "%.1f" .Result.W3}} МВт·год</b></p>
+            <p>Прибуток (П2): <b>{{printf "%.1f" .Result.Profit2}} тис. грн</b></p>
+            <p>Енергія, що продається зі штрафом (W4): <b>{{printf "%.1f" .Result.W4}} МВт·год</b></p>
+            <p>Штраф (Ш2): <b>{{printf "%.1f" .Result.Penalty2}} тис. грн</b></p>
+            <p>Чистий фінансовий результат: 
+                {{if lt .Result.NetProfit2 0.0}}
+                    <span class="negative">Збиток {{printf "%.1f" (abs .Result.NetProfit2)}} тис. грн</span>
+                {{else}}
+                    <span class="positive">Прибуток {{printf "%.1f" .Result.NetProfit2}} тис. грн</span>
+                {{end}}
+            </p>
+        </div>
+        {{end}}
+    </div>
+</body>
+</html>

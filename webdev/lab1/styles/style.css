@@ -1,0 +1,68 @@
+body { 
+    font-family: Arial, sans-serif; 
+    background-color: #f8f9fa; 
+    padding: 20px; color: #333; 
+}
+.container { 
+    max-width: 800px; 
+    margin: auto; background: white; 
+    padding: 25px; border-radius: 8px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+}
+h1, h2, h3 { 
+    color: #2c3e50; 
+}
+form { 
+    background: #fdfdfd; 
+    padding: 20px; 
+    border: 1px solid #e1e4e8; 
+    border-radius: 5px;
+    margin-bottom: 20px; 
+}
+.form-group { 
+    margin-bottom: 15px; 
+    display: flex; 
+    align-items: center; 
+}
+label {
+    width: 350px; 
+    font-weight: bold; 
+}
+input { 
+    padding: 8px; 
+    width: 320px; 
+    border: 1px solid #ccc; 
+    border-radius: 4px; 
+}
+button { 
+    padding: 10px 20px; 
+    margin-top: 20;
+    background-color: #f39c12; 
+    color: white; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    font-size: 16px; 
+    font-weight: bold;
+}
+button:hover { 
+    background-color: #e67e22; 
+}
+.result-box { 
+    background: #e8f6f3; padding: 20px; 
+    border-left: 5px solid #1abc9c; 
+    border-radius: 5px; 
+    margin-top: 20px; 
+}
+.result-box p { 
+    margin: 10px 0; 
+    font-size: 15px; 
+}
+.negative { 
+    color: #e74c3c; 
+    font-weight: bold; 
+}
+.positive { 
+    color: #27ae60; 
+    font-weight: bold; 
+}
